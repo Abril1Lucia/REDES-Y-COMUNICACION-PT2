@@ -7,13 +7,13 @@
     <style>
         /* Paleta de Colores */
         :root {
-            --color-navy: #010A26;   /* Fondo profundo */
-            --color-rose: #8C646E;   /* Acentos suaves / Alertas */
-            --color-sand: #CF9A72;   /* Paquetes / Resaltados / Energía */
-            --color-blue: #4478A6;   /* Estructura / Cables / Encabezados */
-            --color-beige: #D5CAB8;  /* Texto / Detalles claros */
-            --color-canvas: #000514; /* Fondo del lienzo de red */
-            --color-node: #0d1736;   /* Fondo de los nodos */
+            --color-navy: #010A26;   
+            --color-rose: #8C646E;  
+            --color-sand: #CF9A72;  
+            --color-blue: #4478A6;  
+            --color-beige: #D5CAB8; 
+            --color-canvas: #000514;
+            --color-node: #0d1736;
         }
 
         /* Estilos */
@@ -509,8 +509,8 @@
 
             if (knownDestPort) {
                 //UNICAST
-                log(`[BÚSQUEDA] Buscando MAC destino ${dst.mac}... ¡encontrada en el Puerto ${knownDestPort}!`, 'log-tx');
-                log(`[CONMUTACIÓN] Modulo Unicast Activo: Enviando los datos DIRECTAMENTE al Puerto ${knownDestPort}. ¡Evitamos saturar la red!`, 'log-tx');
+                log(`[BÚSQUEDA] Buscando MAC destino ${dst.mac}... encontrada en el Puerto ${knownDestPort}`, 'log-tx');
+                log(`[CONMUTACIÓN] Modulo Unicast Activo: Enviando los datos DIRECTAMENTE al Puerto ${knownDestPort}. Evitamos saturar la red`, 'log-tx');
 
                 const unicastPacket = createVisualPacket(switchNode.x, switchNode.y);
                 unicastPacket.style.left = `${dst.x}%`;
@@ -522,7 +522,7 @@
 
             } else {
                 //FLOODING
-                log(`[BÚSQUEDA] Buscando MAC destino ${dst.mac}... ¡No encontrada! (MAC Desconocida).`, 'log-learn');
+                log(`[BÚSQUEDA] Buscando MAC destino ${dst.mac}... No encontrada (MAC Desconocida).`, 'log-learn');
                 log(`[INUNDACIÓN / FLOODING] El Switch actúa preventivamente: replica y envía la trama por TODOS los puertos activos excepto por el Puerto ${src.port}.`, 'log-learn');
 
                 const floodPackets = [];
@@ -542,7 +542,7 @@
                 await sleep(1000);
                 floodPackets.forEach(p => p.element.remove());
                 
-                log(`[PROCESAMIENTO] ${dst.name} reconoce su MAC y acepta la trama. Los demás dispositivos la descartan al ver que no les pertenece.`, 'log-tx');
+                log(`[PROCESAMIENTO] ${dst.name} reconoce su MAC y acepta la trama, los demás dispositivos la descartan al ver que no les pertenece.`, 'log-tx');
             }
 
             log(`[FIN] Ciclo terminado. El Switch sigue aprendiendo de cada trama transmitida.`, 'log-info');
